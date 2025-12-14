@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Python Data Structures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    background-color: #000;
+    color: #ffd700;
+}
+nav {
+    background-color: #ffd700;
+    padding: 15px;
+}
+nav a {
+    color: #000;
+    font-weight: bold;
+    margin-right: 20px;
+    text-decoration: none;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.container {
+    padding: 30px;
+}
+.card {
+    background-color: #111;
+    border-left: 4px solid #ffd700;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    color: #ffd700;
+}
+.box {
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 5px;
+    border: 2px solid #ffd700;
+    border-radius: 5px;
+    color: #ffd700;
+    transition: transform 0.2s;
+}
+.box:hover {
+    transform: scale(1.1);
+    background-color: #222;
+}
+.tree-node {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px;
+    border: 2px solid #ffd700;
+    border-radius: 5px;
+    color: #ffd700;
+    position: relative;
+}
+.tree-level {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.connector {
+    position: absolute;
+    width: 2px;
+    background-color: #ffd700;
+    top: -15px;
+}
+button {
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="algo.html">Algorithms</a>
+    <a href="pseudocode.html">Pseudocode</a>
+    <a href="data_structure.html">Python Data Structures</a>
+</nav>
+
+<div class="container">
+
+<h1>Python Data Structure Implementations</h1>
+
+<div class="card">
+<h2>1. Array</h2>
+<p>Array stores elements in contiguous memory locations. Add elements and visualize the array:</p>
+<input type="text" id="arrayInput" class="form-control" placeholder="Enter value">
+<button class="btn btn-warning" onclick="addArray()">Add</button>
+<div id="arrayDisplay"></div>
+</div>
+
+<div class="card">
+<h2>2. Stack (Push & Pop, Infix, Postfix, Prefix)</h2>
+<p>Stack is LIFO. Push/pop values and see visual stack:</p>
+<input type="text" id="stackInput" class="form-control" placeholder="Enter value for stack">
+<button class="btn btn-warning" onclick="pushStack()">Push</button>
+<button class="btn btn-danger" onclick="popStack()">Pop</button>
+<div id="stackDisplay"></div>
+
+<input type="text" id="expr" class="form-control mt-3" placeholder="Enter Infix Expression (e.g. A+B*C)">
+<button class="btn btn-warning" onclick="convert()">Convert</button>
+<p id="postfix"></p>
+<p id="prefix"></p>
+</div>
+
+<div class="card">
+<h2>3. Queue (Enqueue & Dequeue)</h2>
+<p>Queue is FIFO. Add elements to the rear, remove from the front, and see visual queue:</p>
+<input type="text" id="queueInput" class="form-control" placeholder="Enter value">
+<button class="btn btn-warning" onclick="enqueue()">Enqueue</button>
+<button class="btn btn-danger" onclick="dequeue()">Dequeue</button>
+<div id="queueDisplay"></div>
+</div>
+
+<div class="card">
+<h2>4. Binary Tree Traversals</h2>
+<p>Binary Tree stores elements hierarchically. Click to show traversals and visualize the tree:</p>
+<button class="btn btn-warning" onclick="showTraversal()">Show Traversals</button>
+<p><b>Inorder:</b> <span id="inorder"></span></p>
+<p><b>Preorder:</b> <span id="preorder"></span></p>
+<p><b>Postorder:</b> <span id="postorder"></span></p>
+<div id="treeVisual" class="tree-level"></div>
+</div>
+
+</div>
+
+<script>
+let array = [];
+function addArray() {
+    let val = document.getElementById("arrayInput").value;
+    if (val) array.push(val);
+    display("arrayDisplay", array);
+}
+
+let stack = [];
+function pushStack() {
+    let val = document.getElementById("stackInput").value;
+    if (val) stack.push(val);
+    display("stackDisplay", stack);
+}
+function popStack() {
+    stack.pop();
+    display("stackDisplay", stack);
+}
+
+let queue = [];
+function enqueue() {
+    let val = document.getElementById("queueInput").value;
+    if (val) queue.push(val);
+    display("queueDisplay", queue);
+}
+function dequeue() {
+    queue.shift();
+    display("queueDisplay", queue);
+}
+
+function display(id, data) {
+    document.getElementById(id).innerHTML = data.map(v => `<div class="box">${v}</div>`).join("");
+}
+
+function convert() {
+    let expr = document.getElementById("expr").value.replace(/\s+/g,'');
+    let tempStack = [], postfix = "", prefix = "";
+    for (let ch of expr) if (/[A-Za-z0-9]/.test(ch)) postfix+=ch; else tempStack.push(ch);
+    while(tempStack.length) postfix+=tempStack.pop();
+    tempStack=[];
+    for (let ch of expr.split("").reverse()) if (/[A-Za-z0-9]/.test(ch)) prefix=ch+prefix; else prefix=tempStack.length?tempStack.pop()+prefix:ch+prefix;
+    document.getElementById("postfix").innerText="Postfix: "+postfix;
+    document.getElementById("prefix").innerText="Prefix: "+prefix;
+}
+
+function showTraversal() {
+    document.getElementById("inorder").innerText="D B E A F C";
+    document.getElementById("preorder").innerText="A B D E C F";
+    document.getElementById("postorder").innerText="D E B F C A";
+
+    let treeDiv=document.getElementById("treeVisual");
+    treeDiv.innerHTML=`
+    <div class="tree-level">
+        <div class="tree-node">A</div>
+    </div>
+    <div class="tree-level">
+        <div class="tree-node">B</div>
+        <div class="tree-node">C</div>
+    </div>
+    <div class="tree-level">
+        <div class="tree-node">D</div>
+        <div class="tree-node">E</div>
+        <div class="tree-node">F</div>
+    </div>`;
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

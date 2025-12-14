@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudocode</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="algo.html">Algorithms</a>
+    <a href="pseudocode.html">Pseudocode</a>
+    <a href="data_structure.html">Python Data Structures</a>
+</nav>
+
+<div class="container">
+    <h1>Pseudocode</h1>
+
+<pre>
+1. ARRAY TRAVERSAL
+START
+FOR i = 0 to n-1
+    PRINT array[i]
+END FOR
+END
+</pre>
+
+<pre>
+2. STACK PUSH
+START
+IF top == max - 1
+    PRINT "Stack Overflow"
+ELSE
+    top = top + 1
+    stack[top] = element
+END IF
+END
+</pre>
+
+<pre>
+3. STACK POP
+START
+IF top == -1
+    PRINT "Stack Underflow"
+ELSE
+    element = stack[top]
+    top = top - 1
+    PRINT element
+END IF
+END
+</pre>
+
+<pre>
+4. INFIX TO POSTFIX
+START
+SCAN infix expression
+IF operand, ADD to output
+IF operator, PUSH to stack
+POP operators by precedence
+END
+</pre>
+
+<pre>
+5. INFIX TO PREFIX
+START
+REVERSE infix expression
+CONVERT to postfix
+REVERSE result
+END
+</pre>
+
+<pre>
+6. QUEUE ENQUEUE
+START
+IF rear == max - 1
+    PRINT "Queue Overflow"
+ELSE
+    rear = rear + 1
+    queue[rear] = element
+END IF
+END
+</pre>
+
+<pre>
+7. QUEUE DEQUEUE
+START
+IF front > rear
+    PRINT "Queue Underflow"
+ELSE
+    element = queue[front]
+    front = front + 1
+    PRINT element
+END IF
+END
+</pre>
+
+<pre>
+8. BINARY TREE INORDER TRAVERSAL
+START
+TRAVERSE left subtree
+VISIT root
+TRAVERSE right subtree
+END
+</pre>
+
+<pre>
+9. BINARY TREE PREORDER TRAVERSAL
+START
+VISIT root
+TRAVERSE left subtree
+TRAVERSE right subtree
+END
+</pre>
+
+<pre>
+10. BINARY TREE POSTORDER TRAVERSAL
+START
+TRAVERSE left subtree
+TRAVERSE right subtree
+VISIT root
+END
+</pre>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
